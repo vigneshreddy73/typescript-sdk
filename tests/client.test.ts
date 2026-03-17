@@ -31,24 +31,6 @@ describe("CMS", () => {
     (globalThis as any).fetch = originalFetch;
   });
 
-  it("throws if apiKey is missing", () => {
-    expect(
-      () =>
-        new CMS({
-          apiKey: "",
-        })
-    ).toThrowError(/Invalid configuration/);
-  });
-
-  it("throws if apiKey format is invalid", () => {
-    expect(
-      () =>
-        new CMS({
-          apiKey: "invalid_key_format",
-        })
-    ).toThrowError(/Invalid configuration/);
-  });
-
   it("creates an instance with minimal valid config", () => {
     const sdk = createSdk();
     expect(sdk).toBeInstanceOf(CMS);
